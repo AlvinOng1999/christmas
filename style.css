@@ -1,0 +1,91 @@
+:root{color-scheme:dark;--night:#0f2f3f;--snow:#f4f8f6;--berry:#c5283d;--deep:#8f1a2c;--gold:#ffd27a;--ink:#2b1a1d;--paper:#fffaf0}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html,body{margin:0;height:100%}
+body{background:var(--night);color:var(--snow);font:600 17px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+.sky{position:fixed;inset:0;width:100%;height:100%}
+@media(min-aspect-ratio:1/1){.far{transform:translateX(250px)}}
+#snow{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
+#snow.front{z-index:5}
+main{position:relative;z-index:2}
+.scene{min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;text-align:center;padding:max(20px,env(safe-area-inset-top)) 16px max(24px,env(safe-area-inset-bottom));animation:in .6s ease}
+@keyframes in{from{opacity:0}}
+h1{margin:0;font:400 clamp(34px,8vw,52px)/1.08 "Berkshire Swash",Georgia,serif;text-wrap:balance}
+h1:focus{outline:0}
+.scene>h1{text-shadow:0 2px 3px #0b2434,0 0 16px #0b2434}
+p{margin:0;text-wrap:pretty}
+.hint{font-size:17px}
+button,.btn{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--gold);outline-offset:4px}
+.btn{display:inline-block;min-height:50px;padding:12px 26px;border:0;border-radius:26px;background:var(--berry);color:#fff;font-weight:800;line-height:26px;text-decoration:none;box-shadow:0 4px 0 var(--deep)}
+.btn:active{transform:translateY(3px);box-shadow:0 1px 0 var(--deep)}
+.plain{background:var(--paper);color:var(--deep);box-shadow:0 4px 0 #cdbfa6}
+.sheet .plain{background:#f3e3c3}
+.plain:active{box-shadow:0 1px 0 #cdbfa6}
+.pair{display:flex;flex-wrap:wrap;justify-content:center;gap:14px}
+
+/* the card */
+#card h1{font-size:clamp(46px,13vw,92px)}
+#card{gap:clamp(24px,5svh,48px)}
+.env{position:relative;width:min(84vw,430px);aspect-ratio:3/2;padding:0;border:0;background:none;filter:drop-shadow(0 14px 18px #06182288)}
+.env span{position:absolute;display:block}
+.back{inset:0;background:var(--deep);border-radius:10px}
+.paper{inset:7% 6% 9%;background:var(--paper);border-radius:6px;transition:transform .8s .55s cubic-bezier(.3,.9,.4,1)}
+.pocket{inset:0;border-radius:10px;background:linear-gradient(to top right,#b32036 50%,#c5283d 50%);clip-path:polygon(0 0,50% 56%,100% 0,100% 100%,0 100%)}
+.pocket::after{content:"";position:absolute;inset:0;background:#d13449;clip-path:polygon(0 100%,50% 46%,100% 100%)}
+.flap{inset:0 0 38%;z-index:3;background:#df4a5d;clip-path:polygon(0 0,100% 0,50% 100%);border-radius:10px 10px 0 0;transform-origin:top;transition:transform .55s ease-in,z-index 0s .3s}
+.env .name{z-index:4;inset:auto 0 9%;font:400 clamp(24px,7vw,34px)/1.1 "Berkshire Swash",Georgia,serif;color:#fff}
+.seal{z-index:4;left:50%;top:62%;width:58px;height:58px;margin:-34px 0 0 -29px;padding:11px;border-radius:50%;background:#d79a3a;box-shadow:inset 0 0 0 4px #b97c22,0 3px 6px #5a101c88;transition:opacity .3s}
+.open .seal{opacity:0}
+.open .flap{transform:rotateX(180deg);z-index:0}
+.open .paper{transform:translateY(-52%)}
+
+/* paper sheets */
+.sheet{width:min(100%,540px);display:grid;gap:16px;justify-items:center;padding:clamp(28px,7vw,48px) clamp(20px,6vw,48px);background:var(--paper);color:var(--ink);border-radius:14px;box-shadow:0 14px 0 -6px #d9cbb0,0 24px 40px #06182280}
+.sheet h1{color:var(--berry)}
+.sheet .btn{margin-top:6px}
+.list .row{display:flex;align-items:center;gap:14px;font:400 26px/1.2 "Berkshire Swash",Georgia,serif;padding:10px 4px;border-block:2px dashed #d9cbb0;width:100%;justify-content:center}
+.tick{flex:none;width:34px;height:34px;padding:3px;border:3px solid var(--deep);border-radius:7px}
+.tick path{stroke-dasharray:30;stroke-dashoffset:30;transition:stroke-dashoffset .45s}
+.tick.on path{stroke-dashoffset:0}
+.quip{min-height:1.6em;color:var(--deep);font-weight:800}
+#no{position:relative;z-index:4;transition:transform .22s ease-out}
+
+/* the tree */
+#tree{gap:10px}
+.fir{position:relative;width:min(94vw,520px,max(56svh,300px));aspect-ratio:400/480}
+.fir svg{display:block;width:100%;height:100%}
+.star{fill:#b8a87c;transition:fill .5s}
+.all .star{fill:#ffe08a}
+.bulb{fill:#4d7a68;transition:fill .5s}
+.bulb.on{fill:var(--gold)}
+.ball{position:absolute;width:17.500%;aspect-ratio:1;padding:0;border:3px solid #86a89c;border-radius:50%;background:#143a4a;transform:translate(-50%,-50%);transition:border-color .4s,box-shadow .4s}
+.ball::before{content:"";position:absolute;left:50%;top:-11px;width:12px;height:9px;margin-left:-6px;border-radius:3px 3px 0 0;background:#d79a3a}
+.ball img{display:block;width:100%;height:100%;border-radius:50%;object-fit:cover;opacity:.72;transition:opacity .4s}
+.ball.on{border-color:var(--gold);box-shadow:0 0 0 4px #ffd27a55,0 0 22px 4px #ffd27a88}
+.ball.on img{opacity:1}
+
+/* photo viewer */
+dialog{border:0;padding:16px;max-width:min(94vw,620px);max-height:94svh;background:none;color:inherit}
+dialog::backdrop{background:#081c27e6}
+dialog[open]{display:grid;gap:18px;justify-items:center}
+#big{display:block;max-width:100%;max-height:72svh;border:10px solid var(--paper);border-bottom-width:34px;border-radius:4px;background:var(--paper)}
+
+/* the present */
+.box{width:min(76vw,340px,48svh);padding:0;border:0;background:none;animation:nudge 2.6s 1s ease-in-out infinite}
+.box svg{display:block;width:100%;overflow:visible}
+.lid{transform-box:fill-box;transform-origin:85% 100%;transition:transform .75s cubic-bezier(.3,.8,.5,1),opacity .3s .5s}
+.box.off{animation:none}
+.box.off .lid{transform:translate(30%,-95%) rotate(38deg);opacity:0}
+@keyframes nudge{0%,84%,100%{transform:none}88%,96%{transform:rotate(-3deg)}92%{transform:rotate(3deg)}}
+
+/* the gift */
+#gifts{display:grid;gap:26px;width:100%}
+.one{display:grid;gap:14px;justify-items:center}
+.one h2{margin:0;font-size:19px;color:var(--deep)}
+.one img{display:block;width:min(100%,300px);height:auto;background:#fff;border:12px solid #fff;border-radius:12px;box-shadow:0 0 0 3px var(--gold)}
+.whole{white-space:nowrap}
+.small{font-size:15px;line-height:1.5}
+.bye{font:400 23px/1.25 "Berkshire Swash",Georgia,serif;color:var(--berry);text-wrap:balance}
+
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}

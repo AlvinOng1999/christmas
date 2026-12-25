@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Merry Christmas</title>
+<meta name="description" content="A Christmas card, made just for you.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#0f2f3f">
+<meta property="og:title" content="Merry Christmas">
+<meta property="og:description" content="A Christmas card, made just for you.">
+<link rel="icon" href="images/icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Berkshire+Swash&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<svg class="sky" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+  <defs>
+    <linearGradient id="night" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0b2434"/><stop offset="1" stop-color="#23566a"/></linearGradient>
+    <radialGradient id="glow"><stop offset="0" stop-color="#fff3cf" stop-opacity=".34"/><stop offset="1" stop-color="#fff3cf" stop-opacity="0"/></radialGradient>
+    <g id="pine"><path d="M0-120 26-70H13L38-30H20L48 12H-48L-20-30h-18L-13-70h-13Z"/><path d="M-6 12H6V28H-6Z"/></g>
+  </defs>
+  <rect width="1440" height="900" fill="url(#night)"/>
+  <g fill="#e9f4f5"><circle cx="560" cy="90" r="1.8"/><circle cx="640" cy="190" r="1.4"/><circle cx="705" cy="60" r="1.6"/><circle cx="800" cy="250" r="1.4"/><circle cx="590" cy="300" r="1.5"/><circle cx="120" cy="140" r="1.8"/><circle cx="260" cy="70" r="1.4"/><circle cx="380" cy="220" r="1.8"/><circle cx="210" cy="320" r="1.4"/><circle cx="1050" cy="110" r="1.7"/><circle cx="1170" cy="260" r="1.4"/><circle cx="1290" cy="90" r="1.8"/><circle cx="1380" cy="210" r="1.4"/><circle cx="960" cy="330" r="1.4"/></g>
+  <g class="far"><circle cx="872" cy="76" r="150" fill="url(#glow)"/>
+  <circle cx="872" cy="76" r="36" fill="#fff3cf"/><circle cx="861" cy="68" r="7" fill="#eedfb2"/><circle cx="884" cy="86" r="5" fill="#eedfb2"/></g>
+  <path d="M0 640C180 560 340 610 520 590s300-90 480-50 300 70 440 20V900H0Z" fill="#1d4a5d"/>
+  <g fill="#143a4a"><use href="#pine" x="90" y="700"/><use href="#pine" x="170" y="725"/><use href="#pine" x="300" y="690"/><use href="#pine" x="530" y="700"/><use href="#pine" x="610" y="722"/><use href="#pine" x="1010" y="690"/><use href="#pine" x="1130" y="715"/><use href="#pine" x="1250" y="695"/><use href="#pine" x="1370" y="725"/></g>
+  <path d="M0 740c240-70 420-20 660-30s420-70 780 10V900H0Z" fill="#285c71"/>
+  <g class="far"><g transform="translate(832 698)"><path d="M0 30h84v52H0Z" fill="#5a3427"/><path d="M0 30h30v52H0Z" fill="#43261d"/><path d="M-10 34 42-10 94 34 84 40 42 6 0 40Z" fill="#dcebee"/><path d="M62-8h12v26L62 8Z" fill="#43261d"/><path d="M40 46h18v18H40ZM12 48h14v34H12Z" fill="#ffd27a"/><path d="M49 46v18M40 55h18" stroke="#5a3427" stroke-width="2"/></g></g>
+  <path d="M0 812c300-60 520 10 820-20s420-20 620 10v98H0Z" fill="#31677d"/>
+</svg>
+<canvas id="snow" aria-hidden="true"></canvas>
+
+<main>
+
+<!-- 1. The card -->
+<section class="scene" id="card">
+  <h1>Merry Christmas</h1>
+  <button class="env" id="env" type="button" aria-label="Open the Christmas card for Toong Sher Minn">
+    <span class="back"></span><span class="flap"></span><span class="paper"></span><span class="pocket"></span>
+    <span class="name">Toong Sher Minn</span>
+    <span class="seal"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 2.6 5.8 6.3.7-4.7 4.2 1.3 6.2L12 16.7l-5.5 3.2 1.3-6.2L3.1 9.5l6.3-.7Z" fill="#fff3cf"/></svg></span>
+  </button>
+  <p class="hint">Tap the card to open it</p>
+</section>
+
+<!-- 2. The letter -->
+<section class="scene" id="letter" hidden>
+  <article class="sheet">
+    <h1 tabindex="-1">Merry Christmas, my love</h1>
+    <p>Another year is almost over, and when I look back at it, you are in all the best parts.</p>
+    <p>Thank you for the laughs, the silly photos, and for making ordinary days feel special.</p>
+    <p>I hung some of our memories on a Christmas tree for you. Tap each one to light it up.</p>
+    <p>And yes, there is something under the tree.</p>
+    <button class="btn" type="button" data-go="tree">See our tree</button>
+  </article>
+</section>
+
+<!-- 3. The tree -->
+<section class="scene" id="tree" hidden>
+  <h1 tabindex="-1">Light up our tree</h1>
+  <p class="hint" id="count" aria-live="polite">Tap a photo to switch its light on</p>
+  <div class="fir" id="fir">
+    <svg viewBox="0 0 400 480" aria-hidden="true">
+      <path d="M182 420h36v38h-36Z" fill="#5a3427"/><path d="M182 420h14v38h-14Z" fill="#43261d"/>
+      <g fill="#1f6a4d">
+        <path d="M110 262h180l98 160q-24 14-47 0-23 14-47 0-23 14-47 0-23 14-47 0-23 14-47 0-23 14-47 0-23 14-47 0-23 14-47 0Z"/>
+        <path d="M140 185h120l94 150q-22 13-44 0-22 13-44 0-22 13-44 0-22 13-44 0-22 13-44 0-22 13-44 0-22 13-44 0Z" fill="#23765a"/>
+        <path d="M160 105h80l80 142q-20 12-40 0-20 12-40 0-20 12-40 0-20 12-40 0-20 12-40 0-20 12-40 0Z" fill="#288465"/>
+        <path d="M200 42l82 122q-20.500 12-41 0-20.500 12-41 0-20.500 12-41 0-20.500 12-41 0Z" fill="#2f936f"/>
+      </g>
+      <path d="M200 42v380q-23 14-47 0-23 14-47 0-23 14-47 0-23 14-47 0L82 330q-18 8-36 5l59-88h-25l58-83h-20Z" fill="#0c3b33" opacity=".32"/>
+      <g id="lights"></g>
+      <path class="star" d="m200 4 9.500 21 23 2.500-17.200 15.500 4.900 22.600L200 54l-20.200 11.600 4.900-22.600L167.500 27.500l23-2.500Z"/>
+      <g><path d="M88 432h62v44H88Z" fill="#c5283d"/><path d="M88 432h20v44H88Z" fill="#9c1b2f"/><path d="M114 432h10v44h-10Z" fill="#ffd27a"/><path d="M119 431c-20-16-22 0 0 0 20-16 22 0 0 0Z" fill="none" stroke="#ffd27a" stroke-width="4"/>
+      <path d="M246 442h74v34h-74Z" fill="#f3efe2"/><path d="M246 442h24v34h-24Z" fill="#cfd8d3"/><path d="M279 442h9v34h-9Z" fill="#c5283d"/><path d="M283 441c-20-16-22 0 0 0 20-16 22 0 0 0Z" fill="none" stroke="#c5283d" stroke-width="4"/></g>
+    </svg>
+  </div>
+  <button class="btn" type="button" data-go="nice" id="under">What's under the tree?</button>
+</section>
+
+<!-- 4. The nice list -->
+<section class="scene" id="nice" hidden>
+  <article class="sheet list">
+    <h1 tabindex="-1">Santa's nice list</h1>
+    <p class="row"><span class="tick" id="tick"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m4 13 5 5L20 6" fill="none" stroke="#c5283d" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Toong Sher Minn</p>
+    <p>Before the present opens, Santa has one question. Have you been nice this year?</p>
+    <div class="pair"><button class="btn" type="button" id="yes">Yes, very nice</button><button class="btn plain" type="button" id="no">No</button></div>
+    <p class="quip" id="quip" aria-live="polite"></p>
+  </article>
+</section>
+
+<!-- 5. The present -->
+<section class="scene" id="present" hidden>
+  <h1 tabindex="-1">This one is for you</h1>
+  <button class="box" id="box" type="button" aria-label="Open the present">
+    <svg viewBox="0 0 320 320" aria-hidden="true">
+      <ellipse cx="160" cy="304" rx="134" ry="12" fill="#0b2434" opacity=".4"/>
+      <path d="M42 132h236v168H42Z" fill="#c5283d"/><path d="M42 132h78v168H42Z" fill="#9c1b2f"/>
+      <path d="M140 132h40v168h-40Z" fill="#ffd27a"/><path d="M140 132h12v168h-12Z" fill="#e0ab4c"/>
+      <g class="lid">
+        <path d="M156 78C120 14 52 34 84 68c18 18 50 14 72 10ZM164 78c36-64 104-44 72-10-18 18-50 14-72 10Z" fill="#ffd27a"/>
+        <path d="M150 74c-26-34-62-28-50-10 8 10 30 12 50 10ZM170 74c26-34 62-28 50-10-8 10-30 12-50 10Z" fill="#c98f35"/>
+        <path d="M28 82h264v54H28Z" fill="#d93a50"/><path d="M28 82h88v54H28Z" fill="#b02338"/><path d="M28 130h264v6H28Z" fill="#8f1a2c"/>
+        <path d="M138 82h44v54h-44Z" fill="#ffdf9b"/><path d="M138 82h13v54h-13Z" fill="#e0ab4c"/>
+        <path d="M146 66h28v22h-28Z" fill="#ffd27a"/>
+      </g>
+    </svg>
+  </button>
+  <p class="hint">Tap the present to open it</p>
+</section>
+
+<!-- 6. The gift -->
+<section class="scene" id="gift" hidden>
+  <article class="sheet gift" id="ready" hidden>
+    <h1 tabindex="-1">Your Christmas gift</h1>
+    <div id="gifts"></div>
+    <p class="small">Reading this on your phone? <span id="tap">Tap <b>Open my gift</b>. If that doesn't work, </span>save the code, then in Touch 'n Go eWallet tap Scan and choose it from your gallery. It closes 24 hours after I made it, so claim it soon.</p>
+    <p class="bye">Merry Christmas, <span class="whole">Toong Sher Minn.</span> I love you.</p>
+  </article>
+  <article class="sheet gift" id="wait">
+    <h1 tabindex="-1">Santa is still wrapping this one</h1>
+    <p>Your present is almost ready. Come back a little later and open it again.</p>
+  </article>
+  <button class="btn plain" type="button" id="again">Open the card again</button>
+</section>
+
+</main>
+
+<dialog id="view" aria-label="Our photo">
+  <img id="big" alt="">
+  <div class="pair"><button class="btn plain" type="button" id="close">Close</button><button class="btn" type="button" id="next">Next photo</button></div>
+</dialog>
+
+<script src="config.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
