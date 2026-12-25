@@ -117,30 +117,6 @@ $('no').onpointerenter = dodge;
 $('no').onclick = () => dodges >= quips.length && performance.now() - last > 260 ? nice() : dodge();
 
 /* ---------- the present and the gift ---------- */
-function gift({ qr, link }, i, all) {
-  const one = document.createElement('div');
-  one.className = 'one';
-  if (all.length > 1) {
-    const h = document.createElement('h2');
-    h.textContent = `Gift ${i + 1} of ${all.length}`;
-    one.append(h);
-  }
-  const img = new Image();
-  img.alt = "Touch 'n Go eWallet Money Packet QR code";
-  img.src = qr;
-  one.append(img);
-  if (link) {
-    const a = document.createElement('a');
-    a.className = 'btn';
-    a.href = link;
-    a.target = '_blank';
-    a.rel = 'noopener noreferrer';
-    a.textContent = 'Open my gift';
-    one.append(a);
-  }
-  return img.decode().then(() => one);
-}
-
 // gift.json holds the gift, locked with a password. It is null until a gift has been added.
 const fetchGift = () => fetch('gift.json', { cache: 'no-store' })
   .then(r => r.ok ? r.json() : Promise.reject(r.status))
@@ -174,13 +150,13 @@ $('form').onsubmit = async e => {
   $('unlock').disabled = true;
   $('say').textContent = 'Opening...';
   try {
-    const gifts = await unlock($('word').value);
-    $('gifts').replaceChildren(...await Promise.all(gifts.map(gift)));
-    $('tap').hidden = !gifts.every(g => g.link);
+    const gift = await unlock($('word').value);
+    $('sum').textContent = gift.big;
+    $('rest').textContent = gift.rest;
     panel('ready');
     burst(.5, .4);
   } catch {
-    $('say').textContent = "That's not it. Check the spelling and try again.";
+    $('say').textContent = "That's not it. Check the password and try again.";
     $('word').select();
   }
   $('unlock').disabled = false;

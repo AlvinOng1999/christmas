@@ -1,5 +1,5 @@
 # Only the files listed here can be published. Anything else in this folder,
-# such as the QR screenshot or password.txt, stays on this PC.
+# such as message.txt or password.txt, stays on this PC.
 /*
 !/.gitignore
 !/.nojekyll
@@ -16,4 +16,3 @@
 !/images/bauble*.jpg
 /tools/*
 !/tools/lock.mjs
-!/tools/package.json

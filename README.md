@@ -6,4 +6,4 @@ Live at https://alvinong1999.github.io/christmas/
 
 - Words: `index.html`
 - Photos: `images/photo1.jpg` to `photo10.jpg`, with small square copies for the tree in `bauble1.jpg` to `bauble10.jpg`
-- The present: `gift.json`, locked with a password by `tools/lock.mjs`. The QR code and the password are never uploaded.
+- The present: `gift.json`, locked with a password by `tools/lock.mjs`. The message and the password are never uploaded.
