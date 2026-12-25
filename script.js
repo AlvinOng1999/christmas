@@ -140,18 +140,50 @@ function gift({ qr, link }, i, all) {
   }
   return img.decode().then(() => one);
 }
-const loading = Promise.all(GIFTS.map(gift)).catch(() => []);
+
+// gift.json holds the gift, locked with a password. It is null until a gift has been added.
+const fetchGift = () => fetch('gift.json', { cache: 'no-store' })
+  .then(r => r.ok ? r.json() : Promise.reject(r.status))
+  .then(g => { locked = g; }, () => {});
+let locked;
+fetchGift();
+
+const bytes = s => Uint8Array.from(atob(s), c => c.charCodeAt(0));
+async function unlock(typed) {
+  // Capitals, spaces and punctuation don't matter. tools/lock.mjs tidies the password the same way.
+  const word = typed.normalize('NFKC').toLowerCase().replace(/[^\p{L}\p{N}]+/gu, '');
+  const base = await crypto.subtle.importKey('raw', new TextEncoder().encode(word), 'PBKDF2', false, ['deriveKey']);
+  const key = await crypto.subtle.deriveKey({ name: 'PBKDF2', hash: 'SHA-256', salt: bytes(locked.salt), iterations: locked.rounds }, base, { name: 'AES-GCM', length: 256 }, false, ['decrypt']);
+  const open = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: bytes(locked.iv) }, key, bytes(locked.data));
+  return JSON.parse(new TextDecoder().decode(open));
+}
+function panel(id) {
+  for (const p of document.querySelectorAll('#gift .sheet')) p.hidden = p.id !== id;
+  go('gift');
+}
 
 $('box').onclick = async () => {
   if ($('box').classList.contains('off')) return;
   $('box').classList.add('off');
   burst(.5, .5);
-  const [ready] = await Promise.all([loading, wait(1000)]);
-  $('gifts').replaceChildren(...ready);
-  $('ready').hidden = !ready.length;
-  $('wait').hidden = !!ready.length;
-  $('tap').hidden = !GIFTS.every(g => g.link);
-  go('gift');
+  await Promise.all([locked === undefined && fetchGift(), wait(1000)]);
+  panel(locked ? 'lock' : locked === null ? 'wait' : 'lost');
+};
+$('form').onsubmit = async e => {
+  e.preventDefault();
+  $('unlock').disabled = true;
+  $('say').textContent = 'Opening...';
+  try {
+    const gifts = await unlock($('word').value);
+    $('gifts').replaceChildren(...await Promise.all(gifts.map(gift)));
+    $('tap').hidden = !gifts.every(g => g.link);
+    panel('ready');
+    burst(.5, .4);
+  } catch {
+    $('say').textContent = "That's not it. Check the spelling and try again.";
+    $('word').select();
+  }
+  $('unlock').disabled = false;
 };
 $('again').onclick = () => location.reload();
 

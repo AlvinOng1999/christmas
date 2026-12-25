@@ -13,7 +13,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Berkshire+Swash&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=2">
 </head>
 <body>
 
@@ -122,7 +122,21 @@
     <p class="small"><span id="tap">Tap <b>Open my gift</b>. If that doesn't work, use the code. </span>To scan the code on this phone, take a screenshot, then in Touch 'n Go eWallet tap Scan and choose it from your gallery. It closes 24 hours after I made it, so claim it soon.</p>
     <p class="bye">Merry Christmas, <span class="whole">Toong Sher Minn.</span> I love you.</p>
   </article>
-  <article class="sheet gift" id="wait">
+  <article class="sheet gift" id="lock" hidden>
+    <h1 tabindex="-1">One last lock</h1>
+    <p>This gift is only for you. Type the password I sent you to open it.</p>
+    <form id="form">
+      <label for="word">Password</label>
+      <input id="word" type="text" required autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" enterkeyhint="go">
+      <button class="btn" type="submit" id="unlock">Unlock my gift</button>
+    </form>
+    <p class="quip" id="say" aria-live="polite"></p>
+  </article>
+  <article class="sheet gift" id="lost" hidden>
+    <h1 tabindex="-1">The present is stuck in the chimney</h1>
+    <p>It could not load. Check your internet connection, then open the card again.</p>
+  </article>
+  <article class="sheet gift" id="wait" hidden>
     <h1 tabindex="-1">Santa is still wrapping this one</h1>
     <p>Your present is almost ready. Come back a little later and open it again.</p>
   </article>
@@ -136,7 +150,6 @@
   <div class="pair"><button class="btn plain" type="button" id="close">Close</button><button class="btn" type="button" id="next">Next photo</button></div>
 </dialog>
 
-<script src="config.js"></script>
-<script src="script.js"></script>
+<script src="script.js?v=2"></script>
 </body>
 </html>

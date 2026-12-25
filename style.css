@@ -80,6 +80,11 @@ dialog[open]{display:grid;gap:18px;justify-items:center}
 @keyframes nudge{0%,84%,100%{transform:none}88%,96%{transform:rotate(-3deg)}92%{transform:rotate(3deg)}}
 
 /* the gift */
+form{display:grid;gap:10px;width:min(100%,320px);text-align:left}
+label{font-weight:800}
+input{width:100%;min-height:52px;padding:10px 14px;border:2px solid var(--deep);border-radius:10px;background:#fff;color:var(--ink);font:600 18px/1.4 Nunito,system-ui,sans-serif;text-align:center}
+.sheet :focus-visible{outline-color:var(--berry)}
+.btn:disabled{opacity:.6;cursor:default}
 #gifts{display:grid;gap:26px;width:100%}
 .one{display:grid;gap:14px;justify-items:center}
 .one h2{margin:0;font-size:19px;color:var(--deep)}

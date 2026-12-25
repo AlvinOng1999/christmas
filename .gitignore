@@ -1,2 +1,19 @@
-# The original phone screenshot of the QR stays on this PC
-/gift.*
+# Only the files listed here can be published. Anything else in this folder,
+# such as the QR screenshot or password.txt, stays on this PC.
+/*
+!/.gitignore
+!/.nojekyll
+!/README.md
+!/index.html
+!/style.css
+!/script.js
+!/gift.json
+!/images/
+!/tools/
+/images/*
+!/images/icon.svg
+!/images/photo*.jpg
+!/images/bauble*.jpg
+/tools/*
+!/tools/lock.mjs
+!/tools/package.json
