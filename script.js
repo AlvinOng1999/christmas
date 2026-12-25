@@ -128,8 +128,7 @@ function gift({ qr, link }, i, all) {
   const img = new Image();
   img.alt = "Touch 'n Go eWallet Money Packet QR code";
   img.src = qr;
-  const pair = document.createElement('div');
-  pair.className = 'pair';
+  one.append(img);
   if (link) {
     const a = document.createElement('a');
     a.className = 'btn';
@@ -137,15 +136,8 @@ function gift({ qr, link }, i, all) {
     a.target = '_blank';
     a.rel = 'noopener noreferrer';
     a.textContent = 'Open my gift';
-    pair.append(a);
+    one.append(a);
   }
-  const save = document.createElement('a');
-  save.className = 'btn plain';
-  save.href = qr;
-  save.download = qr.split('/').pop();
-  save.textContent = 'Save the QR code';
-  pair.append(save);
-  one.append(img, pair);
   return img.decode().then(() => one);
 }
 const loading = Promise.all(GIFTS.map(gift)).catch(() => []);
